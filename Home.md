@@ -16,5 +16,5 @@ AreWeFastYet is designed to do the following:
 * [[Compare performance on benchmarks between browser engines|Website#Compare browsers]]
 * [[Get performance numbers before landing features|Website#Try server]]
 * [[Report regressions|Website#Regressions]]
-* [[Show progress of not-by-default-enabled features|Slave#Modes]]
-* [[Run benchmarks locally|Slave#Run locally]]
+* [[Show progress of not-by-default-enabled features|Slave#non-default-configuration]]
+* [[Run benchmarks locally|Slave#benchmark-locally]]
