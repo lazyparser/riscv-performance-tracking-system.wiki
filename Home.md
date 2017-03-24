@@ -1,6 +1,6 @@
 1. [What is AreWeFastYet?](#What)
 1. [What is AreWeFastYet used for?](#Whatfor)
-1. [How does AreWeFastYet accomplish its goals?](#Goals)
+1. [Components](#Components)
 
 ## <a name="What"/> What is AreWeFastYet? 
 
