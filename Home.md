@@ -18,3 +18,35 @@ AreWeFastYet is designed to do the following:
 * [[Report regressions|Website#Regressions]]
 * [[Show progress of not-by-default-enabled features|Slave#non-default-configuration]]
 * [[Run benchmarks locally|Slave#benchmark-locally]]
+
+## <a name="Components"/> Components
+
+<!--
+    Image source at
+    https://docs.google.com/drawings/d/1TlzFOMz4oxKYSD_hHqe-fL2wpAA5WwhEq62KJp0TytI/edit?usp=sharing
+    To edit it, 'make a copy' (from file menu) and edit that.
+-->
+![Alt text](https://github.com/h4writer/arewefastyet/blob/master/docs/awfy_system_diagram.png "System Diagram")
+
+[[Website]]:
+
+1. Database: MySQL database that stores statistics.
+2. Collector: Hidden PHP script on the webserver, where stats get sent.
+   (UPDATE.php in below diagram)
+3. Processor: Python aggregator that builds JSON data from the DB. (update.py
+   in below diagram)
+4. Website: Static HTML as the frontpage, that queries JSON via XHR.
+5. Command center: Sends commands to the slaves on what to execute. (In
+   construction.)
+
+[[Slave]]:
+
+1. Builder: A python driver (build.py) that can create shell builds of
+   spidermonkey/jsc/v8.
+2. Downloader: A python driver (download.py) that can download browser builds
+   of Firefox.
+3. Executor: (execute.py) is a python script that executes one or multiple
+   benchmarks on one or more builds.
+
+Components (2) and (4) must be on the same webserver, otherwise timestamps
+might not be computed correctly.
