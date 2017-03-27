@@ -58,18 +58,41 @@ This is done by writing a migration named migration-XX.php in [/database](https:
 
 1. Update the python script
 
-You need to update [slave/benchmarks_browser.py](https://github.com/h4writer/arewefastyet/blob/master/slave/benchmarks_browser.py).
+You need to update [slave/benchmarks_remote.py](https://github.com/h4writer/arewefastyet/blob/master/slave/benchmarks_remote.py) and add a new class for your benchmark.
 
-... TODO ...
+        class Octane(Benchmark):
+            def __init__(self):
+                Benchmark.__init__(self, "2.0.1") # Set the version number
+        
+            def processResults(self, results):
+                # Convert the results into the desired format (if it isn't already):
+                # return [
+                #           {"name": "subtest1", "score": "0.6"},
+                #           {"name": "subtest2", "score": "1.0"},
+                #           {"name": "__total__", "score": "0.1"}
+                #        ]
+                return results
+        
+            @staticmethod
+            def translatePath(path):
+                # Return the actual url it needs to fetch.
+                if path == "" or path == "/":
+                    path = "/octane/index.html"
+                return "http", "chromium.github.io", path
+        
+            @staticmethod
+            def injectData(path, data):
+                if path == "/octane/index.html":
+                    # Update to make sure the result gets send to:
+                    # 'http://localhost:8000/submit?results=' + encodeURIComponent(JSON.stringify(results))
+                    return data.replace("...", "...");
+                return data
+        
+            @staticmethod
+            def name():
+                return "octane"
 
-2. Update the proxy server
-
-In order to automatically start the benchmark and to fetch the results you need to adjust the proxy server we use. In that file you can match and adjust content of specific pages and replace it to forward the results to "localhost:8000/submit?results=". This information is in 
-[slave/benchmarks_browser.py](https://github.com/h4writer/arewefastyet/blob/master/slave/server.py).
-
-... TODO ... <!-- put this information in benchmarks_browser.py -->
-
-3. Add an entry of this benchmark in the database.
+2. Add an entry of this benchmark in the database.
 
 This is done by writing a migration named migration-XX.php in [/database](https://github.com/h4writer/arewefastyet/tree/master/database) where XX needs to be then next free number. It has to contain the following content:
 
