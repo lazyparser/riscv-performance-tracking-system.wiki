@@ -1,5 +1,16 @@
 1. [Add a new benchmark](#add-a-new-benchmark)
 1. [Current benchmarks](#current-benchmarks)
+    1. [Sunspider](#sunspider)
+    1. [V8](#v8)
+    1. [Octane](#octane)
+    1. [Dromaeo](#dromaeo)
+    1. [Massive](#massive)
+    1. [JetStream](#jetstream)
+    1. [Speedometer](#speedometer)
+    1. [Assorted](#assorted)
+    1. [AsmjsApps](#asmjsapps)
+    1. [AsmjsMicro](#asmjsmicro)
+    1. [Sixspeed](#sixspeed)
 
 ## Add a new benchmark
 ### Add a shell benchmark
@@ -140,3 +151,82 @@ Octane 2.0 is a benchmark that measures a JavaScript engine’s performance by r
 * Status: Any regression needs approval
 * Contact person: @h4writer, @jandem
 
+#### Dromaeo
+
+Mozilla JavaScript performance test suite.
+
+* Url: http://dromaeo.com/
+* Lower is better: Yes
+* Result: Runs the recommended tests and returns the mean of 5 runs.
+* Status: Actively trying to improve results.
+* Contact person: @h4writer, @jandem
+
+#### Massive
+
+Massive is a benchmark that measures asm.js performance specifically. It contains several large, real-world codebases: Poppler, SQLite, Lua and Box2D; 
+
+* Url: https://kripken.github.io/Massive/
+* Lower is better: No
+* Result: Massive reports an overall score, summarizing it’s individual measurements. Massive tests, in addition to throughput, how long it takes the browser to load a large codebase, and how responsive it is while doing so. It also tests how consistent performance is.
+* Status: Not actively improving anymore since WebAssembly, but until WebAssembly takes over no major regressions are allowed.
+* Contact person: @luke
+
+#### JetStream
+
+JetStream is a JavaScript benchmark suite focused on the most advanced web applications.
+
+* Url: http://browserbench.org/JetStream/
+* Lower is better: No
+* Result:  Bigger scores are better.
+* Status: Actively trying to decrease performance
+* Contact person: @jandem, @h4writer
+
+#### Speedometer
+
+Speedometer is a browser benchmark that measures the responsiveness of Web applications. It uses demo web applications to simulate user actions such as adding to-do items. 
+
+* Url: http://browserbench.org/Speedometer/
+* Lower is better: Yes
+* Result: 
+* Status: Actively trying to decrease performance
+* Contact person: @jandem, @h4writer
+
+#### Assorted
+
+A list of small scripts the Spidermonkey want to keep tracking. 
+
+* Url: https://github.com/h4writer/arewefastyet/tree/master/benchmarks/misc
+* Lower is better: Yes
+* Result: The sum of all subbenchmarks.
+* Status: Making sure this doesn't regress too much.
+* Contact person: @jandem, @h4writer
+
+#### AsmjsApps
+
+Asm.js performance
+
+* Url: https://github.com/h4writer/arewefastyet/tree/master/benchmarks/asmjs-apps
+* Lower is better: yes
+* Result: 
+* Status: Not actively improving anymore since WebAssembly, but until WebAssembly takes over no major regressions are allowed.
+* Contact person: @luke
+
+#### AsmjsMicro
+
+Asm.js performance
+
+* Url: https://github.com/h4writer/arewefastyet/tree/master/benchmarks/asmjs-ubench
+* Lower is better: yes
+* Result: 
+* Status: Not actively improving anymore since WebAssembly, but until WebAssembly takes over no major regressions are allowed.
+* Contact person: @luke
+
+#### Sixspeed
+
+Performance of ES6 features relative to the ES5 baseline operations per second.
+
+* Url: https://kpdecker.github.io/six-speed/
+* Lower is better: yes
+* Result: 
+* Status: Trying to improve the worst offenders. Don't benchmarketing this since it is a bad benchmark. Only look at the performance in 1000ms, 100ms or 10ms.
+* Contact person: @h4writer
