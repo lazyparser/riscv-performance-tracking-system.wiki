@@ -53,14 +53,18 @@ Secondly you need to update [slave/benchmarks_shell.py](https://github.com/h4wri
 This is done by writing a migration named migration-XX.php in [/database](https://github.com/h4writer/arewefastyet/tree/master/database) where XX needs to be then next free number. It has to contain the following content:
 
         <?php
+        global $name, $pretty_name, $lower_is_better;
+        
         $name = ""; // Corresponds to the name in benchmarks_shell.py. An unique name without spaces.
         $pretty_name = ""; // The name that will be visible on the AWFY site.
         $lower_is_better = true; // If the benchmark is measuring time executing. Lower is better. If the benchmark is a score this needs to be false.
         
         $migrate = function() {
-            mysql_query("INSERT INTO `awfy_suite` (`name`, `description`, `better_direction`, `visible`) VALUES ('$name', '$pretty_name', '"+(($lower_is_better)?"-1":"1")+"', '1');
+            global $name, $pretty_name, $lower_is_better;
+            mysql_query("INSERT INTO `awfy_suite` (`name`, `description`, `better_direction`, `visible`) VALUES ('$name', '$pretty_name', '".(($lower_is_better)?"-1":"1")."', '1');
         };
         $rollback = function() {
+            global $name;
             mysql_query("DELETE FROM `awfy_suite` WHERE `name` = '$name'");
         };
 
@@ -108,14 +112,18 @@ You need to update [slave/benchmarks_remote.py](https://github.com/h4writer/arew
 This is done by writing a migration named migration-XX.php in [/database](https://github.com/h4writer/arewefastyet/tree/master/database) where XX needs to be then next free number. It has to contain the following content:
 
         <?php
+        global $name, $pretty_name, $lower_is_better;
+        
         $name = ""; // Corresponds to the name in benchmarks_shell.py. An unique name without spaces.
         $pretty_name = ""; // The name that will be visible on the AWFY site.
         $lower_is_better = true; // If the benchmark is measuring time executing. Lower is better. If the benchmark is a score this needs to be false.
         
         $migrate = function() {
-            mysql_query("INSERT INTO `awfy_suite` (`name`, `description`, `better_direction`, `visible`) VALUES ('$name', '$pretty_name', '"+(($lower_is_better)?"-1":"1")+"', '1');
+            global $name, $pretty_name, $lower_is_better;
+            mysql_query("INSERT INTO `awfy_suite` (`name`, `description`, `better_direction`, `visible`) VALUES ('$name', '$pretty_name', '".(($lower_is_better)?"-1":"1")."', '1');
         };
         $rollback = function() {
+            global $name;
             mysql_query("DELETE FROM `awfy_suite` WHERE `name` = '$name'");
         };
 
