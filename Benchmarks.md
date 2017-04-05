@@ -11,6 +11,7 @@
     1. [AsmjsApps](#asmjsapps)
     1. [AsmjsMicro](#asmjsmicro)
     1. [Sixspeed](#sixspeed)
+    1. [Emberperf](#emberperf)
 
 ## Add a new benchmark
 ### Add a shell benchmark
@@ -239,7 +240,7 @@ Performance of ES6 features relative to the ES5 baseline operations per second.
 * Status: Trying to improve the worst offenders. Don't benchmarketing this since it is a bad benchmark. Only look at the performance in 1000ms, 100ms or 10ms.
 * Contact person: @h4writer
 
-#### Ember perf
+#### Emberperf
 
 A benchmark created out of using Ember.
 
