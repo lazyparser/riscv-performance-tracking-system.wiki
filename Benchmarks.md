@@ -238,3 +238,13 @@ Performance of ES6 features relative to the ES5 baseline operations per second.
 * Result: 
 * Status: Trying to improve the worst offenders. Don't benchmarketing this since it is a bad benchmark. Only look at the performance in 1000ms, 100ms or 10ms.
 * Contact person: @h4writer
+
+#### Ember perf
+
+A benchmark created out of using Ember.
+
+* Url: http://emberperf.eviltrout.com/
+* Lower is better: yes
+* Result: Run all tests for Ember 2.11.1, except link-to get('active'), Ember.LinkView.create, link-to get('active') – rendered, Ember.Component.create and Render bind-attr. Those tests don't run to completion.
+* Status: Trying to improve libraries like ember. Fix worst offenders.
+* Contact person: @h4writer
