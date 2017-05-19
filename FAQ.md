@@ -32,8 +32,9 @@
 
 - Is this open source?
 
-    Fo' sho', https://github.com/h4writer/arewefastyet
+    Fo' sho', https://github.com/mozilla/arewefastyet
 
 - Suggestions?
 
+    bbouvier@mozilla.com
     hv1989@gmail.com
