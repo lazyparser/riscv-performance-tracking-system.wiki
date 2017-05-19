@@ -18,7 +18,7 @@
 
 #### DNS Config
 
-When you want to run browser benchmarks you need to add the lines in [slave/hosts](https://github.com/h4writer/arewefastyet/blob/master/slave/hosts). to your `/etc/hosts` (or windows equivalent) file and flush DNS cache. 
+When you want to run browser benchmarks you need to add the lines in [slave/hosts](https://github.com/mozilla/arewefastyet/blob/master/slave/hosts). to your `/etc/hosts` (or windows equivalent) file and flush DNS cache. 
 
 #### Prerequisites
 _Note: this includes the prerequisites to download and execute browser builds, but not the ones needed to compile a shell build. For those follow the instructions at [Mozilla prerequisites](https://developer.mozilla.org/en-US/docs/Mozilla/Developer_guide/Build_Instructions/Linux_Prerequisites)_
@@ -68,7 +68,7 @@ Run kraken on a V8 and Spidermonkey build.
 
 It is possible for the slave to run non-default configurations. That means it can provide specific argument flags or set environment flags. It can even adopt the content of the profile file for Mozilla.
 
-To run a non-defaut configuration the "-c" flag needs to get added to "execute.py". That name corresponds to a class in [slave/configs.py](https://github.com/h4writer/arewefastyet/blob/master/slave/configs.py).
+To run a non-defaut configuration the "-c" flag needs to get added to "execute.py". That name corresponds to a class in [slave/configs.py](https://github.com/mozilla/arewefastyet/blob/master/slave/configs.py).
 
 Creating a non-default configuration is as simple as adding a class that extends Default and appending flags to "args_", "env_" and "profile_". An extra possibility is to set "omit_" if that particular configuration has no meaning for other engines.
 
