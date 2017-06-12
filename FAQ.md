@@ -8,15 +8,15 @@
 
 - Why is Opera not available?
 
-    Historically AWFY runs standalone, command-line JavaScript shells - not the web browsers that embed them. Opera doesn't provide a standalone shell. Currently we have some machines that also runs browser versions, but now Opera has switched to V8 (js engine of Chrome). As a result it doesn't seems that important to include a seperate line, since you can mostly look to the v8 line.
+    Historically AWFY runs standalone, command-line JavaScript shells - not the web browsers that embed them. Opera doesn't provide a standalone shell. Currently we have some machines that also runs browser versions, but now Opera has switched to Blink/V8 (rendering/JS engines of Chrome). As a result it doesn't seems that important to include a separate line, since you can mostly look to the v8 line.
 
 - Why is IE not available?
 
-    AWFY runs cutting-edge not released yet versions of the browsers to track improvements and regressions as they happen. The browsers get tested multiple times a day, since that is how fast performance can change from one to another build. IE doesn't provide nightly builds. So a new build is only available every few months/years. In that regard it doesn't really make sense to run benchmarks on it every few hours. (This is nexto the fact that currently only one machine would be able to run IE versions and that IE builds are quite invasive and touch a lot of the machine OS upon install and might cause unrelated regressions on other browsers). Maybe the release of Spartan will bring us closer on having IE on AWFY.
+    AWFY runs cutting-edge not released yet versions of the browsers to track improvements and regressions as they happen. The browsers get tested multiple times a day, since that is how fast performance can change from one to another build. IE doesn't provide nightly builds. So a new build is only available every few months/years. In that regard it doesn't really make sense to run benchmarks on it every few hours. (This is nexto the fact that currently only one machine would be able to run IE versions and that IE builds are quite invasive and touch a lot of the machine OS upon install and might cause unrelated regressions on other browsers). Edge is being tested on AWFY, though.
 
 - Why is Safari not tested on 32-bit machine?
 
-    Safari defaults to 64-bit machines and doesn't need to worry about 32-bit anymore. Big pieces of their engine is 64-bit only. As a result showing Safari on 32-bit machines would give incorrect results.
+    Safari defaults to 64-bit machines and doesn't need to worry about 32-bit anymore. Big pieces of their engine are 64-bit only. As a result showing Safari on 32-bit machines would give incorrect results.
 
 - What are the graphs?
 
@@ -28,7 +28,7 @@
 
 - What's ARM?
 
-    ARM is the CPU present in many embedded devices, like smartphones. We're interested in this for mobile Firefox and Firefox OS.
+    ARM is the CPU present in many embedded devices, like smartphones and tablet devices. We're interested in this for Firefox for Android.
 
 - Is this open source?
 
